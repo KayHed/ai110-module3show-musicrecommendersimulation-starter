@@ -132,13 +132,55 @@ Paste a sample of your recommender's output here as a text block so a reader can
 
 ---
 
+
 ## Experiments You Tried
 
-Use this section to document the experiments you ran. For example:
+### Experiment 1: Different User Profiles
 
-- What happened when you changed the weight on genre from 2.0 to 0.5
-- What happened when you added tempo or valence to the score
-- How did your system behave for different types of users
+I evaluated the recommendation system using four
+different musical taste profiles:
+
+- High-Energy Pop
+- Chill Lofi
+- Intense Rock
+- Sad High-Energy Pop (edge case)
+
+The first three profiles produced recommendations
+that closely matched their preferred genres, moods,
+and energy levels.
+
+The edge-case profile exposed a limitation because
+the system recommended songs with matching genres
+and energy levels even when their moods did not
+match the user's preference.
+
+### Experiment 2: Scoring Weight Adjustment
+
+The original scoring weights were:
+
+- Genre: 2.0
+- Mood: 1.0
+- Energy: 1.0
+- Acousticness: 0.5
+
+For the experiment, I reduced the genre weight
+to 1.0 and increased the energy weight to 2.0.
+
+The maximum possible score remained 4.5 points.
+
+For the High-Energy Pop profile, Rooftop Lights
+moved from third place to second place, while
+Gym Hero moved from second to third.
+
+Night Drive Loop also entered the top five.
+
+This experiment demonstrated that changing feature
+weights can significantly affect recommendation
+rankings without changing the underlying dataset.
+
+The original weights were restored after the
+experiment.
+
 
 ---
 

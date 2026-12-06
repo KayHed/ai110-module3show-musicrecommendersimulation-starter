@@ -59,31 +59,79 @@ Prompts:
 
 ---
 
-## 6. Limitations and Bias 
 
-Where the system struggles or behaves unfairly. 
+## 6. Limitations and Bias
 
-Prompts:  
+The recommendation system may overemphasize genre
+because it receives the largest individual scoring
+weight. During evaluation, the Sad High-Energy Pop
+profile received recommendations that matched its
+genre and energy preferences but not its desired mood.
+The limited catalog also restricts musical diversity
+and makes it difficult to recommend songs for unusual
+combinations of preferences. Additionally, the system
+does not consider lyrics, language, listening history,
+or changes in a user's musical taste over time.
+These limitations could create filter bubbles by
+repeatedly recommending similar types of music.
 
-- Features it does not consider  
-- Genres or moods that are underrepresented  
-- Cases where the system overfits to one preference  
-- Ways the scoring might unintentionally favor some users  
 
 ---
 
-## 7. Evaluation  
+## 7. Evaluation
 
-How you checked whether the recommender behaved as expected. 
+I evaluated VibeMatch using four distinct musical
+taste profiles to determine whether the recommendations
+matched different user preferences.
 
-Prompts:  
+### Profile Comparisons
 
-- Which user profiles you tested  
-- What you looked for in the recommendations  
-- What surprised you  
-- Any simple tests or comparisons you ran  
+- High-Energy Pop vs. Chill Lofi:
+  The pop profile recommended energetic songs, while
+  the lofi profile preferred calmer and more acoustic
+  music.
 
-No need for numeric metrics unless you created some.
+- High-Energy Pop vs. Intense Rock:
+  Both profiles favored energetic songs, but their
+  genre and mood preferences produced different rankings.
+
+- Chill Lofi vs. Intense Rock:
+  These profiles produced substantially different
+  recommendations because their preferred genres,
+  energy levels, and acoustic preferences differed.
+
+- High-Energy Pop vs. Sad High-Energy Pop:
+  Both profiles favored pop music, but Gym Hero moved
+  into first place for the sad profile because of its
+  closer energy match, despite having the wrong mood.
+
+- Chill Lofi vs. Sad High-Energy Pop:
+  The lofi profile favored calm acoustic tracks, whereas
+  the edge-case profile favored energetic non-acoustic
+  tracks.
+
+- Intense Rock vs. Sad High-Energy Pop:
+  Both profiles included several energetic songs,
+  but their highest-ranked recommendations differed
+  because of genre and mood weighting.
+
+### Weight Experiment
+
+I reduced the genre weight from 2.0 to 1.0 and
+increased the energy weight from 1.0 to 2.0.
+
+This allowed songs from different genres to compete
+more effectively with songs that matched the user's
+favorite genre.
+
+For the High-Energy Pop profile, Rooftop Lights
+moved from third to second place, demonstrating how
+feature weighting influences recommendation rankings.
+
+The experiment showed that recommendation quality
+depends on both the available data and the assumptions
+embedded in the scoring algorithm.
+
 
 ---
 
