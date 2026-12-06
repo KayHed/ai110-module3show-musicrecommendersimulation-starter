@@ -55,7 +55,7 @@ Numerical similarity is calculated by subtracting the
 absolute difference between the song's feature and the
 user's target value from one.
 
-The maximum possible score is 4.5 points.
+The acoustic target is 1.0 when the user prefers acoustic music and 0.0 otherwise. The maximum possible score is 4.5 points. Tempo, valence, and danceability are loaded but not used in the current scoring algorithm. Scores are compatibility measures, not probabilities.
 
 ### Ranking Rule
 
@@ -79,135 +79,71 @@ limits the variety of available recommendations.
 - YouTube: On YouTube's Recommendation System
   https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/
 
-
 ## Getting Started
 
-### Setup
+Run these commands from the repository root. A virtual environment is optional.
 
-1. Create a virtual environment (optional but recommended):
-
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate      # Mac or Linux
-   .venv\Scripts\activate         # Windows
-
-2. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-3. Run the app:
-
-```bash
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python -m src.main
 ```
 
+On macOS or Linux, activate with `source .venv/bin/activate` instead.
+
 ### Running Tests
 
-Run the starter tests with:
-
 ```bash
-pytest
+python -m pytest -v
 ```
 
-You can add more tests in `tests/test_recommender.py`.
-
----
+The two starter tests passed in the AI-assisted verification environment. They check the expected first recommendation on a small catalog and that the explanation is a nonempty string. They do not establish real-world recommendation accuracy.
 
 ## Sample Recommendation Output
 
-Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
+Actual output from running the supplied implementation with the 18-song catalog in the AI-assisted verification environment:
+
+```text
+VibeMatch 1.0 | Loaded songs: 18
+
+--- BASELINE: genre=2, mood=1, energy=1, acousticness=0.5 ---
+
+=== High-Energy Pop ===
+Genre: pop | Mood: happy | Energy: 0.8 | Acoustic: False
+1. Sunrise City - Neon Echo | Score: 4.39/4.50
+   Because: Genre match (+2.00); Mood match (+1.00); Energy similarity (+0.98); Acousticness similarity (+0.41)
+2. Gym Hero - Max Pulse | Score: 3.35/4.50
+   Because: Genre match (+2.00); Mood mismatch (+0.00); Energy similarity (+0.87); Acousticness similarity (+0.47)
+3. Rooftop Lights - Indigo Parade | Score: 2.29/4.50
+   Because: Genre mismatch (+0.00); Mood match (+1.00); Energy similarity (+0.96); Acousticness similarity (+0.33)
+4. City Rhythm - Urban Canvas | Score: 1.35/4.50
+   Because: Genre mismatch (+0.00); Mood mismatch (+0.00); Energy similarity (+0.93); Acousticness similarity (+0.42)
+5. Storm Runner - Voltline | Score: 1.34/4.50
+   Because: Genre mismatch (+0.00); Mood mismatch (+0.00); Energy similarity (+0.89); Acousticness similarity (+0.45)
 
 ```
-# e.g.:
-# User profile: genre=indie, mood=chill, energy=low
-# Recommendations:
-#   1. ...
-#   2. ...
-#   3. ...
-```
 
-**Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
-
----
-
+The complete four-profile evaluation and weight experiment are recorded in the [Model Card](model_card.md).
 
 ## Experiments You Tried
 
-### Experiment 1: Different User Profiles
+Four profiles were evaluated: High-Energy Pop, Chill Lofi, Intense Rock, and Sad High-Energy Pop (an edge case). The first three returned top-ranked tracks matching both genre and mood. The edge-case profile returned no sad tracks in its top five, showing how genre, energy, and acoustic preferences can outweigh mood.
 
-I evaluated the recommendation system using four
-different musical taste profiles:
-
-- High-Energy Pop
-- Chill Lofi
-- Intense Rock
-- Sad High-Energy Pop (edge case)
-
-The first three profiles produced recommendations
-that closely matched their preferred genres, moods,
-and energy levels.
-
-The edge-case profile exposed a limitation because
-the system recommended songs with matching genres
-and energy levels even when their moods did not
-match the user's preference.
-
-### Experiment 2: Scoring Weight Adjustment
-
-The original scoring weights were:
-
-- Genre: 2.0
-- Mood: 1.0
-- Energy: 1.0
-- Acousticness: 0.5
-
-For the experiment, I reduced the genre weight
-to 1.0 and increased the energy weight to 2.0.
-
-The maximum possible score remained 4.5 points.
-
-For the High-Energy Pop profile, Rooftop Lights
-moved from third place to second place, while
-Gym Hero moved from second to third.
-
-Night Drive Loop also entered the top five.
-
-This experiment demonstrated that changing feature
-weights can significantly affect recommendation
-rankings without changing the underlying dataset.
-
-The original weights were restored after the
-experiment.
-
-
----
+The genre weight was temporarily reduced from 2.0 to 1.0 and the energy weight increased from 1.0 to 2.0. Mood and acousticness stayed at 1.0 and 0.5. For High-Energy Pop, Rooftop Lights rose from third to second, Gym Hero fell from second to third, and Night Drive Loop entered the top five. This may be preferable for a listener who values happy music, but it does not prove better recommendations for everyone. The sad profile still received no sad songs in its top five. The script restores the original weights after the experiment.
 
 ## Limitations and Risks
 
-Summarize some limitations of your recommender.
-
-Examples:
-
-- It only works on a tiny catalog
-- It does not understand lyrics or language
-- It might over favor one genre or mood
-
-You will go deeper on this in your model card.
-
----
+- The catalog contains only 18 songs and 15 genres, with sparse coverage of unusual genre/mood combinations.
+- Exact genre and mood matching ignores relationships between similar labels, such as pop and indie pop.
+- Fixed feature weights can favor familiar genres and narrow discovery.
+- The system does not consider lyrics, language, listening history, or user feedback.
+- A low compatibility score does not necessarily mean a listener will dislike a song, and no real-user accuracy has been established.
 
 ## Reflection
 
-Read and complete `model_card.md`:
-
 [**Model Card**](model_card.md)
 
-Write 1 to 2 paragraphs here about what you learned:
+This project helped me understand how a recommendation system transforms song attributes and user preferences into numerical scores and then ranks the results. A simple weighted algorithm can produce recognizable patterns without training a machine learning model. Separating scoring from ranking and including explanations makes the decision process easier to inspect.
 
-- about how recommenders turn data into predictions
-- about where bias or unfairness could show up in systems like this
-
-
-
+The weight experiment showed me that a ranking reflects the developer's assumptions as well as the available data. I learned that a system can produce mathematically correct scores while still failing to satisfy a particular preference. AI helped develop the implementation and evaluation plan, but reviewing the scoring rules and comparing actual output remains important for detecting these limitations.
