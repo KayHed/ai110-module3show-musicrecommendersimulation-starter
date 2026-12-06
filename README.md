@@ -1,35 +1,84 @@
 # 🎵 Music Recommender Simulation
 
+
 ## Project Summary
 
-In this project you will build and explain a small music recommender system.
+VibeMatch 1.0 is a content-based music recommendation
+simulator written in Python. It uses song attributes and
+a user's musical preferences to calculate compatibility
+scores and generate personalized recommendations.
 
-Your goal is to:
-
-- Represent songs and a user "taste profile" as data
-- Design a scoring rule that turns that data into recommendations
-- Evaluate what your system gets right and wrong
-- Reflect on how this mirrors real world AI recommenders
-
-Replace this paragraph with your own summary of what your version does.
-
----
+The system also explains why each song was recommended,
+making the recommendation process transparent and easier
+to understand.
 
 ## How The System Works
 
-Explain your design in plain language.
+Real-world recommendation systems such as Spotify and
+YouTube analyze user behavior to suggest relevant content.
+Collaborative filtering uses the behavior of users with
+similar interests, while content-based filtering compares
+the attributes of content against individual preferences.
 
-Some prompts to answer:
+VibeMatch uses content-based filtering because its dataset
+contains song attributes rather than user listening histories.
 
-- What features does each `Song` use in your system
-  - For example: genre, mood, energy, tempo
-- What information does your `UserProfile` store
-- How does your `Recommender` compute a score for each song
-- How do you choose which songs to recommend
+### Song Features
 
-You can include a simple diagram or bullet list if helpful.
+- Song ID
+- Title and artist
+- Genre
+- Mood
+- Energy
+- Tempo
+- Valence
+- Danceability
+- Acousticness
 
----
+### User Profile
+
+- Favorite genre
+- Favorite mood
+- Target energy
+- Acoustic music preference
+
+### Algorithm Recipe
+
+Each song receives a compatibility score based on:
+
+- Genre match: up to 2.0 points.
+- Mood match: up to 1.0 point.
+- Energy similarity: up to 1.0 point.
+- Acousticness similarity: up to 0.5 points.
+
+Numerical similarity is calculated by subtracting the
+absolute difference between the song's feature and the
+user's target value from one.
+
+The maximum possible score is 4.5 points.
+
+### Ranking Rule
+
+Every song is evaluated using the scoring rule. The
+songs are then sorted from highest to lowest score,
+and the five highest-scoring songs are recommended.
+
+### Potential Bias
+
+The system may overemphasize genre because it receives
+the largest individual scoring weight. This could reduce
+musical diversity and prevent users from discovering songs
+outside their preferred genres. The small dataset also
+limits the variety of available recommendations.
+
+### Research References
+
+- Spotify: Understanding Recommendations
+  https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations/plain
+
+- YouTube: On YouTube's Recommendation System
+  https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/
+
 
 ## Getting Started
 
